@@ -1,0 +1,1050 @@
+/* ==========================================================================
+   Multan Luxury Residencia — Interactive 50-House Society Map & Portal
+   25 × 3.5 Marla + 25 × 4 Marla Double-Story Houses • Proper Roads & SOLD Stamps
+   ========================================================================== */
+
+:root {
+  --bg-page: #F4F1EA;
+  --bg-white: #FFFFFF;
+  --bg-sand: #ECE7DC;
+
+  --border-soft: #DFD8CA;
+  --border-strong: #C5BCA9;
+
+  --ink-dark: #191815;
+  --ink-body: #434039;
+  --ink-muted: #706B60;
+
+  --forest: #1E4A35;
+  --forest-hover: #153727;
+  --gold: #B9893C;
+  --sold-red: #C62828;
+  --sold-bg: rgba(198, 40, 40, 0.92);
+
+  --asphalt: #33373B;
+  --asphalt-line: #E5E7EB;
+  --park-green: #4C7B49;
+
+  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-body);
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   Clean Top Portal Header
+   ========================================================================== */
+.portal-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-white);
+  border-bottom: 1px solid var(--border-soft);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--forest);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+.brand-area h1 {
+  margin: 0;
+  font-size: 1.12rem;
+  color: var(--ink-dark);
+  letter-spacing: 0.01em;
+}
+.brand-area span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* Live Summary Counters */
+.stats-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-pill {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 5px 11px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+.stat-pill.avail {
+  background: #EAF4EE;
+  border-color: #B4D8C3;
+  color: var(--forest);
+}
+.stat-pill.sold {
+  background: #FDECEC;
+  border-color: #F4BABA;
+  color: var(--sold-red);
+}
+
+/* Filter & View Toolbar */
+.toolbar-wrap {
+  background: var(--bg-sand);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 10px 0;
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--ink-dark);
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover {
+  border-color: var(--ink-dark);
+}
+.filter-btn.active {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: #FFFFFF;
+}
+
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-box {
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-white);
+  font-size: 0.83rem;
+  width: 185px;
+  color: var(--ink-dark);
+}
+.search-box:focus {
+  outline: none;
+  border-color: var(--forest);
+}
+
+.view-tabs {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-white);
+}
+.view-tab {
+  border: none;
+  background: transparent;
+  padding: 7px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-body);
+  cursor: pointer;
+}
+.view-tab.active {
+  background: var(--ink-dark);
+  color: #FFFFFF;
+}
+
+/* Legend Bar */
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0 10px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+.legend-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+.swatch.m35 { background: #FFFDF8; border-color: #B9893C; }
+.swatch.m4 { background: #F0F6F2; border-color: #1E4A35; }
+.swatch.corner { background: #FEF6E4; border: 2px solid #D49B38; }
+.swatch.sold { background: var(--sold-red); }
+
+/* ==========================================================================
+   INTERACTIVE 3D SOCIETY VIEW (50 Houses, Roads, Parks, Click-to-Inspect)
+   ========================================================================== */
+.society-3d-wrap {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 185px);
+  min-height: 520px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #CADBE8;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  margin-bottom: 24px;
+}
+
+#society-3d-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+#society-3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+#society-3d-canvas canvas:active {
+  cursor: grabbing;
+}
+
+.society-3d-hud-top {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.cam-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 5px;
+  pointer-events: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.cam-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-body);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.cam-btn:hover {
+  background: var(--bg-sand);
+  color: var(--ink-dark);
+}
+.cam-btn.active {
+  background: var(--forest);
+  color: #FFFFFF;
+}
+
+.society-3d-actions {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.hud-mini-btn {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-dark);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.hud-mini-btn.active {
+  background: var(--ink-dark);
+  border-color: var(--ink-dark);
+  color: #FFFFFF;
+}
+
+.society-3d-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  pointer-events: none;
+  z-index: 6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.house-3d-tooltip {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+  z-index: 9;
+  background: var(--bg-white);
+  border: 1.5px solid var(--forest);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  min-width: 195px;
+  transform: translate(-50%, -115%);
+}
+.house-3d-tooltip.sold-tip {
+  border-color: var(--sold-red);
+}
+.house-3d-tooltip strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--ink-dark);
+}
+.house-3d-tooltip span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.house-3d-tooltip em {
+  display: inline-block;
+  font-style: normal;
+  font-size: 0.71rem;
+  font-weight: 700;
+  margin-top: 3px;
+  color: var(--forest);
+}
+.house-3d-tooltip.sold-tip em {
+  color: var(--sold-red);
+}
+
+/* ==========================================================================
+   ARCHITECTURAL SOCIETY MASTERPLAN MAP (Roads, Gate, Parks, 50 Double-Story Houses)
+   ========================================================================== */
+.society-scroll-frame {
+  overflow-x: auto;
+  padding-bottom: 14px;
+}
+
+.society-masterplan {
+  min-width: 1080px;
+  background: #DFD8C8;
+  border: 3px solid #6E675C;
+  border-radius: 12px;
+  padding: 18px;
+  position: relative;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Compound Block Headers */
+.block-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-left: 4px solid var(--forest);
+  border-radius: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+.block-banner.gold {
+  border-left-color: var(--gold);
+}
+
+/* House Rows Inside Society */
+.house-row {
+  display: grid;
+  gap: 8px;
+  align-items: stretch;
+}
+.house-row.cols-13 { grid-template-columns: repeat(13, 1fr); }
+.house-row.cols-14 { grid-template-columns: repeat(14, 1fr); }
+
+/* Paved Asphalt Roads & Sidewalks */
+.road-strip {
+  margin: 10px 0;
+  background: var(--asphalt);
+  border-top: 4px solid #C8C1B4;
+  border-bottom: 4px solid #C8C1B4;
+  border-radius: 4px;
+  height: 44px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  color: #FFFFFF;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.road-strip::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  border-top: 2px dashed rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+}
+.road-label {
+  position: relative;
+  z-index: 2;
+  background: rgba(34, 38, 41, 0.92);
+  padding: 2px 10px;
+  border-radius: 4px;
+}
+
+/* Main 40-ft Carpeted Boulevard + Entrance Gate */
+.main-boulevard {
+  margin: 14px 0;
+  background: #272B2E;
+  border-top: 5px solid #B7B0A2;
+  border-bottom: 5px solid #B7B0A2;
+  border-radius: 6px;
+  height: 68px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px 0 24px;
+  color: #FFFFFF;
+}
+.boulevard-median {
+  position: absolute;
+  left: 24px;
+  right: 155px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 8px;
+  background: repeating-linear-gradient(90deg, #4B7A48 0 42px, #272B2E 42px 58px);
+  border-radius: 4px;
+  opacity: 0.9;
+}
+.gate-house {
+  position: relative;
+  z-index: 3;
+  background: var(--forest);
+  border: 2px solid #D4A853;
+  color: #FFFFFF;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Landscaped Central Park & Mosque Tiles Inside Society Grid */
+.amenity-tile {
+  background: linear-gradient(135deg, #4B7A48, #3A6438);
+  border: 2px solid #2E522C;
+  border-radius: 8px;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  min-height: 112px;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.16);
+}
+.amenity-tile span {
+  font-size: 0.66rem;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 3px;
+}
+
+/* Individual Clickable Double-Story House Tile on Masterplan */
+.map-house {
+  position: relative;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  min-height: 112px;
+}
+
+.map-house:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+  border-color: var(--forest);
+  z-index: 6;
+}
+
+.map-house.m4 {
+  border-top: 3px solid var(--forest);
+}
+.map-house.m35 {
+  border-top: 3px solid var(--gold);
+}
+.map-house.is-corner {
+  box-shadow: inset 0 0 0 1.5px #D49B38;
+}
+.map-house.dimmed {
+  opacity: 0.25;
+  filter: grayscale(0.7);
+}
+.map-house.highlighted {
+  outline: 3px solid #2563EB;
+  transform: translateY(-4px);
+  z-index: 8;
+}
+
+.map-house-thumb {
+  height: 54px;
+  width: 100%;
+  overflow: hidden;
+  background: #D8D1C5;
+  position: relative;
+}
+.map-house-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.map-house-meta {
+  padding: 5px 6px 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mh-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mh-size {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--bg-sand);
+  color: var(--ink-dark);
+}
+.mh-tag {
+  font-size: 0.65rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mh-status {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--forest);
+  margin-top: 2px;
+}
+
+/* BOLD SOLD STAMP RIGHT OVER THE HOUSE */
+.sold-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(25, 24, 21, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 4;
+}
+.sold-stamp {
+  background: var(--sold-bg);
+  color: #FFFFFF;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  padding: 3px 12px;
+  border: 2px solid #FFFFFF;
+  border-radius: 4px;
+  transform: rotate(-14deg);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   50 Houses Photo Grid View (Alternative Quick Browse)
+   ========================================================================== */
+.houses-grid {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding-bottom: 48px;
+}
+.houses-grid.active {
+  display: grid;
+}
+
+.grid-house-card {
+  position: relative;
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.grid-house-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.1);
+  border-color: var(--forest);
+}
+.grid-house-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  background: #DDD5C7;
+}
+.grid-house-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.grid-house-body {
+  padding: 14px 16px;
+  width: 100%;
+}
+.grid-house-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.grid-house-top strong {
+  font-size: 1rem;
+  color: var(--ink-dark);
+}
+.marla-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #EAF4EE;
+  color: var(--forest);
+}
+.marla-pill.m35 {
+  background: #FDF3DF;
+  color: #8C6320;
+}
+
+/* ==========================================================================
+   SEPARATE HOUSE DETAIL PORTION (Opens on Any House Click!)
+   ========================================================================== */
+.detail-portion {
+  display: none;
+  min-height: calc(100vh - 65px);
+  background: var(--bg-page);
+  padding: 24px 0 56px;
+}
+.detail-portion.open {
+  display: block;
+}
+
+.detail-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.btn-back {
+  background: var(--bg-white);
+  border: 1px solid var(--border-strong);
+  color: var(--ink-dark);
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.btn-back:hover {
+  border-color: var(--ink-dark);
+  background: var(--bg-sand);
+}
+
+.detail-nav-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.status-toggle-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-white);
+  color: var(--ink-dark);
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.status-toggle-btn.is-sold {
+  background: var(--sold-red);
+  border-color: var(--sold-red);
+  color: #FFFFFF;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Gallery Card */
+.gallery-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  overflow: hidden;
+  padding: 14px;
+}
+
+.main-photo-frame {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #DDD5C7;
+}
+.main-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-sold-ribbon {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.detail-sold-ribbon span {
+  background: var(--sold-red);
+  color: #FFFFFF;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  padding: 10px 34px;
+  border: 4px solid #FFFFFF;
+  border-radius: 8px;
+  transform: rotate(-10deg);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.thumb-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.thumb-item {
+  border: 2px solid transparent;
+  border-radius: 6px;
+  overflow: hidden;
+  padding: 0;
+  cursor: pointer;
+  background: var(--bg-sand);
+  text-align: center;
+}
+.thumb-item.active {
+  border-color: var(--forest);
+}
+.thumb-item img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.thumb-item span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px;
+  color: var(--ink-dark);
+}
+
+/* Blueprint + Rooms Section inside Separate Detail Portion */
+.detail-specs-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.dim-table {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.dim-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.dim-box span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.dim-box strong {
+  font-size: 0.92rem;
+  color: var(--ink-dark);
+}
+
+.rooms-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+.room-list-box {
+  background: var(--bg-page);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.room-list-box h4 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--forest);
+}
+.room-list-box ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+.room-list-box li {
+  margin-bottom: 4px;
+}
+
+/* Right Booking / Summary Sidebar in Separate Detail Portion */
+.detail-sidebar {
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-top: 4px solid var(--forest);
+  border-radius: 10px;
+  padding: 22px;
+  position: sticky;
+  top: 84px;
+}
+
+.price-highlight {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+  margin: 6px 0;
+}
+
+.form-field {
+  margin-bottom: 12px;
+}
+.form-field label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-dark);
+  margin-bottom: 4px;
+}
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--bg-page);
+  color: var(--ink-dark);
+  font-size: 0.9rem;
+}
+
+.btn-primary-full {
+  width: 100%;
+  background: var(--forest);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.btn-primary-full:hover {
+  background: var(--forest-hover);
+}
+.btn-primary-full:disabled {
+  background: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.wa-box {
+  display: none;
+  margin-top: 12px;
+  padding: 12px;
+  background: #EAF4EE;
+  border: 1px solid #B4D8C3;
+  border-radius: 6px;
+  font-size: 0.83rem;
+}
+
+@media (max-width: 1024px) {
+  .houses-grid { grid-template-columns: repeat(3, 1fr); }
+  .detail-layout { grid-template-columns: 1fr; }
+  .detail-sidebar { position: static; }
+}
+
+@media (max-width: 720px) {
+  .houses-grid { grid-template-columns: repeat(2, 1fr); }
+  .dim-table { grid-template-columns: repeat(2, 1fr); }
+  .rooms-cols { grid-template-columns: 1fr; }
+  .society-3d-wrap {
+    height: 64vh;
+    min-height: 420px;
+  }
+  .cam-btn {
+    padding: 5px 7px;
+    font-size: 0.72rem;
+  }
+  .society-3d-hint {
+    font-size: 0.7rem;
+    padding: 5px 9px;
+  }
+}
+
+@media (max-width: 520px) {
+  .houses-grid { grid-template-columns: 1fr; }
+  .thumb-strip { grid-template-columns: repeat(2, 1fr); }
+  .search-box { width: 100%; }
+}

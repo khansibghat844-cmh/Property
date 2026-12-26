@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multan Luxury Residencia — 3D Society (50 Houses • 3.5 &amp; 4 Marla)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Portal Header -->
+  <header class="portal-header">
+    <div class="container header-row">
+      <div class="brand-area">
+        <div class="brand-badge">MLR</div>
+        <div>
+          <h1>Multan Luxury Residencia</h1>
+          <span>3D Housing Society • 25 × 3.5 Marla &amp; 25 × 4 Marla Double-Story Homes</span>
+        </div>
+      </div>
+
+      <div class="stats-strip">
+        <span class="stat-pill" id="stat-total">Total: 50 Houses</span>
+        <span class="stat-pill avail" id="stat-avail">Available: 41</span>
+        <span class="stat-pill sold" id="stat-sold">Sold: 9</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter & View Switcher Toolbar -->
+  <div class="toolbar-wrap" id="toolbar-wrap">
+    <div class="container toolbar-row">
+      <div class="filter-group">
+        <button type="button" class="filter-btn active" data-filter="all">All Houses (50)</button>
+        <button type="button" class="filter-btn" data-filter="3.5">3.5 Marla (25)</button>
+        <button type="button" class="filter-btn" data-filter="4">4 Marla (25)</button>
+        <button type="button" class="filter-btn" data-filter="available">Available Only</button>
+        <button type="button" class="filter-btn" data-filter="sold">Sold Only</button>
+      </div>
+
+      <div class="toolbar-right">
+        <input type="search" id="house-search" class="search-box" placeholder="Find House # (e.g. H-14)">
+        <div class="view-tabs">
+          <button type="button" class="view-tab active" data-view="3d">3D Society</button>
+          <button type="button" class="view-tab" data-view="map">2D Road Map</button>
+          <button type="button" class="view-tab" data-view="grid">Photo Grid</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Browse Section (3D Society + 2D Map + Photo Grid) -->
+  <main class="container" id="browse-section">
+    <div class="legend-bar">
+      <div class="legend-items">
+        <span class="legend-dot"><span class="swatch m35"></span> 3.5 Marla (H-01 to H-25)</span>
+        <span class="legend-dot"><span class="swatch m4"></span> 4 Marla (H-26 to H-50)</span>
+        <span class="legend-dot"><span class="swatch corner"></span> Corner / Park Villa</span>
+        <span class="legend-dot"><span class="swatch sold"></span> SOLD Banner</span>
+      </div>
+      <span>Click any house in 3D or 2D to open its separate photos, dimensions &amp; booking page</span>
+    </div>
+
+    <!-- 1. INTERACTIVE 3D SOCIETY VIEW (DEFAULT) -->
+    <section id="view-3d" class="society-3d-wrap" aria-label="Interactive 3D Society">
+      <div id="society-3d-canvas"></div>
+
+      <div class="society-3d-hud-top">
+        <div class="cam-presets">
+          <button type="button" class="cam-btn active" data-cam="aerial">Aerial View</button>
+          <button type="button" class="cam-btn" data-cam="gate">Main Gate</button>
+          <button type="button" class="cam-btn" data-cam="blockA">Block A (3.5M Street)</button>
+          <button type="button" class="cam-btn" data-cam="blockB">Block B (4M Blvd)</button>
+        </div>
+        <div class="society-3d-actions">
+          <button type="button" class="hud-mini-btn" id="btn-3d-orbit">Auto-Orbit</button>
+          <button type="button" class="hud-mini-btn" id="btn-3d-evening">Daylight</button>
+        </div>
+      </div>
+
+      <div class="society-3d-hint">
+        Drag to Rotate 360° • Scroll to Zoom • Click Any House for Photos &amp; Dimensions
+      </div>
+
+      <div class="house-3d-tooltip" id="house-3d-tooltip">
+        <strong id="tip-title">House H-01</strong>
+        <span id="tip-sub">3.5 Marla • Street 1</span>
+        <em id="tip-status">Available — Click for Details</em>
+      </div>
+    </section>
+
+    <!-- 2. 2D ARCHITECTURAL SOCIETY ROAD MAP -->
+    <section id="map-view" style="display:none;">
+      <div class="society-scroll-frame">
+        <div class="society-masterplan">
+          <div class="block-banner gold">
+            <span>BLOCK A — 25 LUXURY 3.5 MARLA DOUBLE-STORY HOUSES (H-01 to H-25)</span>
+            <span>Plot Size: 20' × 38' • Double Story</span>
+          </div>
+          <div class="house-row cols-13" id="map-row-1"></div>
+          <div class="road-strip">
+            <span class="road-label">Street 1 — 25 ft Carpeted Road</span>
+            <span class="road-label">Sidewalks &amp; Solar Streetlights</span>
+          </div>
+          <div class="house-row cols-13" id="map-row-2"></div>
+
+          <div class="main-boulevard">
+            <span class="road-label" style="z-index:2; background:#191D20;">40 ft Main Boulevard Road (Carpeted)</span>
+            <div class="boulevard-median" aria-hidden="true"></div>
+            <div class="gate-house">MAIN ENTRANCE GATE<br><span style="font-weight:500; font-size:0.65rem;">24/7 Security &amp; Boom Barrier</span></div>
+          </div>
+
+          <div class="block-banner">
+            <span>BLOCK B — 25 EXECUTIVE 4 MARLA DOUBLE-STORY HOUSES (H-26 to H-50)</span>
+            <span>Plot Size: 25' × 40' • Double Story</span>
+          </div>
+          <div class="house-row cols-13" id="map-row-3"></div>
+          <div class="road-strip">
+            <span class="road-label">Street 3 — 30 ft Carpeted Road</span>
+            <span class="road-label">Underground Electrification</span>
+          </div>
+          <div class="house-row cols-13" id="map-row-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 50 HOUSES PHOTO GRID -->
+    <section class="houses-grid" id="grid-view" aria-label="50 Houses Gallery Grid"></section>
+  </main>
+
+  <!-- ========================================================================
+       SEPARATE DEDICATED HOUSE DETAIL PORTION (Opens on Any House Click)
+       ======================================================================== -->
+  <section class="detail-portion" id="detail-portion" aria-label="Separate House Detail View">
+    <div class="container">
+      <div class="detail-topbar">
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <button type="button" class="btn-back" id="btn-back-map">← Back to Society</button>
+          <div>
+            <h2 id="detail-title" style="margin:0; font-size:1.3rem; color:var(--ink-dark);">House H-01</h2>
+            <span id="detail-subtitle" style="font-size:0.84rem; color:var(--ink-muted);">Block A • Street 1</span>
+          </div>
+        </div>
+
+        <div class="detail-nav-btns">
+          <button type="button" class="btn-back" id="btn-locate-3d">Locate on 3D Map</button>
+          <button type="button" class="status-toggle-btn" id="btn-toggle-sold">Status: Available</button>
+          <button type="button" class="btn-back" id="btn-prev-house">← Prev</button>
+          <button type="button" class="btn-back" id="btn-next-house">Next →</button>
+        </div>
+      </div>
+
+      <div class="detail-layout">
+        <div>
+          <div class="gallery-card">
+            <div class="main-photo-frame">
+              <img id="detail-main-img" src="assets/images/ext-35-marla.jpg" alt="House Front Elevation">
+              <div class="detail-sold-ribbon" id="detail-sold-ribbon" style="display:none;">
+                <span>SOLD</span>
+              </div>
+            </div>
+            <div class="thumb-strip" id="detail-thumbs"></div>
+          </div>
+
+          <div class="detail-specs-card">
+            <h3 style="margin:0 0 4px;">House Dimensions &amp; Specifications</h3>
+            <div class="dim-table">
+              <div class="dim-box"><span>House No.</span><strong id="d-house-id">H-01</strong></div>
+              <div class="dim-box"><span>Plot Size</span><strong id="d-size">3.5 Marla</strong></div>
+              <div class="dim-box"><span>Dimensions</span><strong id="d-dim">20' × 38'</strong></div>
+              <div class="dim-box"><span>Covered Area</span><strong id="d-covered">1,420 sq ft</strong></div>
+              <div class="dim-box"><span>Road Frontage</span><strong id="d-road">25 ft Road</strong></div>
+              <div class="dim-box"><span>Facing / Type</span><strong id="d-facing">South Facing</strong></div>
+            </div>
+
+            <div class="rooms-cols">
+              <div class="room-list-box">
+                <h4>Ground Floor Rooms</h4>
+                <ul id="d-ground-list"></ul>
+              </div>
+              <div class="room-list-box">
+                <h4>First Floor Rooms</h4>
+                <ul id="d-first-list"></ul>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin:22px 0 12px;">
+              <h3 style="margin:0;">Architectural Floor Plan</h3>
+              <div class="view-tabs">
+                <button type="button" class="view-tab active" data-bp-floor="ground">Ground Floor</button>
+                <button type="button" class="view-tab" data-bp-floor="first">First Floor</button>
+              </div>
+            </div>
+            <div style="background:#FAF7F1; border:1px solid var(--border-soft); border-radius:8px; padding:12px;" id="detail-blueprint-box"></div>
+          </div>
+        </div>
+
+        <aside class="detail-sidebar">
+          <span style="font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--forest);">Double-Story Luxury Home</span>
+          <div class="price-highlight" id="d-price">PKR 1.18 Crore</div>
+          <p id="d-plan-note" style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:16px;">25% Down Payment • 18 Monthly Installments</p>
+
+          <form id="detail-lead-form">
+            <div class="form-field">
+              <label for="lead-name">Your Full Name</label>
+              <input id="lead-name" type="text" placeholder="e.g. Bilal Ahmed" required>
+            </div>
+            <div class="form-field">
+              <label for="lead-phone">WhatsApp / Phone Number</label>
+              <input id="lead-phone" type="tel" placeholder="03XX-XXXXXXX" required>
+            </div>
+            <div class="form-field">
+              <label for="lead-plan">Payment Preference</label>
+              <select id="lead-plan">
+                <option value="Full Cash Payment">Full Cash Payment</option>
+                <option value="25% Down + 18 Monthly Installments">25% Down + Installments</option>
+                <option value="Site Visit First">Schedule Site Visit First</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-primary-full" id="detail-book-btn">Book This House / Payment Plan</button>
+          </form>
+
+          <div class="wa-box" id="detail-wa-box">
+            <strong style="display:block; color:var(--forest); margin-bottom:6px;">Inquiry Ready to Send</strong>
+            <pre id="detail-wa-msg" style="white-space:pre-wrap; font-family:inherit; font-size:0.78rem; margin:0 0 10px;"></pre>
+            <a id="detail-wa-link" href="#" target="_blank" rel="noopener" class="btn-primary-full" style="display:block; text-align:center; text-decoration:none;">Send on WhatsApp →</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+  <script src="js/houses.js"></script>
+  <script src="js/society3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
